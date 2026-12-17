@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MZ Signal – MZ TECHNOLOGY</title>
+<style>
+:root{--navy:#0B1F4D;--navy2:#13306E;--navy3:#1d3f86;--sky:#7FB2FF;--bg:#EEF3FB;--card:#FFFFFF;--ink:#0B1F4D;--mut:#4d5f82;--line:#d6e0f0;--ok:#1f9d55;--ok2:#5aa832;--mid:#d4a000;--low:#ec7a1c;--bad:#d6203c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{margin:0;line-height:1.15}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+input,select{width:100%;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+button{min-height:46px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;cursor:pointer}
+button.pri{background:var(--navy);color:#fff}
+button:disabled{opacity:.55}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 1px 0 var(--line)}
+.card h2{font-size:20px;margin-bottom:10px}
+.mut{color:var(--mut);font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;color:#fff;vertical-align:middle}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* header */
+header{background:var(--navy);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 18px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:52px;height:52px;flex:none}
+.wm{font-weight:900;font-size:22px;letter-spacing:.06em;line-height:1}
+.wm small{display:block;font-weight:500;font-size:13px;letter-spacing:.02em;color:var(--sky);margin-top:4px}
+.demo{background:#fff3cd;color:#5c4400;font-size:14px;padding:8px 12px;border-radius:10px;margin-top:12px}
+
+/* now */
+.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:420px){.now{grid-template-columns:minmax(0,1fr)}}
+.tile{border:1.5px solid var(--line);border-radius:14px;padding:12px}
+.tile.act{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.tile h3{font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.tile .v{font-weight:800;font-size:18px;margin:4px 0 2px;overflow-wrap:anywhere}
+.tile .kv{font-size:13px;color:var(--mut)}
+.perm{background:var(--navy);color:#fff;border-radius:14px;padding:14px;margin-top:14px}
+.perm button{margin-top:10px;background:#fff;color:var(--navy);border-color:#fff}
+
+/* scan */
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--navy);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.seg button{border:0;border-radius:0;background:#fff}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.f{margin-bottom:12px}
+.hint{font-size:13px;color:var(--mut);margin-top:4px}
+.gauge{background:var(--navy);color:#fff;border-radius:18px;padding:18px;margin-top:14px}
+.big{font-size:clamp(54px,16vw,84px);font-weight:900;line-height:1}
+.unit{font-size:18px;color:var(--sky)}
+.stage{margin-top:8px;font-size:15px}
+.pbar{height:8px;background:rgba(255,255,255,.15);border-radius:4px;margin-top:12px;overflow:hidden}
+.pbar div{height:100%;width:0;background:var(--sky);transition:width .2s}
+.mets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+@media(max-width:400px){.mets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mets div{font-size:12px;color:var(--sky)}
+.mets b{display:block;font-size:20px;color:#fff}
+#scanBtn{width:100%;font-size:18px;min-height:56px}
+#cancelBtn{width:100%;margin-top:8px;background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+
+/* report */
+.rephead{display:flex;gap:14px;align-items:center}
+.grade{width:76px;height:76px;border-radius:18px;display:grid;place-items:center;font:900 44px Roboto,sans-serif;color:#fff;flex:none}
+.rephead h2{font-size:21px}
+.val{border:2px solid;border-radius:14px;padding:12px 14px;margin:14px 0}
+.val h3{font-size:18px}
+.checks{list-style:none;padding:0;margin:8px 0 0}
+.checks li{display:flex;gap:10px;align-items:flex-start;margin:6px 0;font-size:15px}
+.checks .dot{margin-top:7px}
+.mrow{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.mrow .k{font-weight:700;font-size:14px}.mrow .k b{display:block;font-size:21px}
+.str{background:var(--bg);border-radius:14px;padding:12px 14px;margin:12px 0}
+.use{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:10px 0}
+.use div{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:10px;padding:9px 11px;font-size:14px}
+.use small{display:block;color:var(--mut);font-size:12px}
+.rep h3.sec{font-size:18px;margin:16px 0 6px}
+.rep ul.tips{padding-inline-start:20px;margin:6px 0}.rep ul.tips li{margin:6px 0}
+.tech{width:100%;border-collapse:collapse;font-size:14px}
+.tech td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tech td:first-child{color:var(--mut);width:42%;padding-right:8px}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+
+/* ranking */
+.verdict{background:var(--navy);color:#fff;border-radius:14px;padding:14px;margin-bottom:12px}
+.verdict b{display:block;font-size:26px;line-height:1.15}
+.verdict span{color:var(--sky);font-size:14px}
+.rk{display:grid;grid-template-columns:8em minmax(0,1fr) 2.6em;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.rk:last-child{border:0}
+.rk .nm{font-weight:700;font-size:14px;overflow-wrap:anywhere}
+.rk .tr{height:24px;background:var(--bg);border-radius:6px;overflow:hidden}
+.rk .fl{height:100%;border-radius:6px;background:var(--navy)}
+.rk .sc{font-weight:900;font-size:19px;text-align:end}
+.rk .sub{grid-column:2/4;font-size:12px;color:var(--mut);margin-top:-6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
+
+/* history */
+.hist{width:100%;border-collapse:collapse;font-size:14px}
+.hist td,.hist th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:start}
+.hist th{color:var(--mut);font-weight:700;font-size:13px}
+.hist button{min-height:34px;padding:2px 10px;font-size:13px}
+textarea{width:100%;min-height:90px;font:13px/1.4 monospace;padding:10px;border-radius:10px;border:1.5px solid var(--line)}
+footer{background:var(--navy);color:#fff;text-align:center;padding:22px 14px calc(22px + env(safe-area-inset-bottom));margin-top:20px;font-size:14px}
+footer b{letter-spacing:.06em}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 108 108" aria-hidden="true"><rect x="4" y="4" width="100" height="100" rx="24" fill="#13306E"/><path d="M30 72V42l12 16 12-16v30" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M61 42h17L61 72h17" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M69 33a9 9 0 0 1 9 0M65 27.5a16 16 0 0 1 17 0" fill="none" stroke="#7FB2FF" stroke-width="4" stroke-linecap="round"/></svg>
+      <div class="wm">MZ TECHNOLOGY<small>Signal Analyzer · SIM & Wi-Fi</small></div>
+    </div>
+    <div class="demo" id="demo" hidden>Mode pratinjau dengan data contoh. Pasang aplikasi MZ Signal di HP Android untuk data asli.</div>
+    <div class="perm" id="perm" hidden>
+      <b>Izinkan akses agar data terbaca otomatis</b>
+      <div style="font-size:14px;margin-top:4px" id="permText"></div>
+      <button type="button" id="permBtn">Izinkan</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" aria-labelledby="h-now">
+    <h2 id="h-now">Terhubung sekarang</h2>
+    <div class="now" id="now"><div class="mut">Membaca koneksi…</div></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-scan">
+    <h2 id="h-scan">Scan & analisis</h2>
+    <div class="seg" role="group" aria-label="Yang diuji"><button type="button" id="m-sim" aria-pressed="true">Data seluler (SIM)</button><button type="button" id="m-wifi" aria-pressed="false">Wi-Fi</button></div>
+    <p class="hint" id="modeHint" style="margin:-4px 0 12px"></p>
+    <div class="f"><label for="place">Nama lokasi</label><input id="place" list="places" placeholder="mis. Rumah, Toko"><datalist id="places"></datalist><div class="hint" id="placeHint"></div></div>
+    <div class="f" id="planF" hidden><label for="plan">Kecepatan paket Wi-Fi (Mbps, opsional)</label><input id="plan" type="number" inputmode="decimal" min="1" placeholder="mis. 50"><div class="hint">Agar hasil dibandingkan dengan paket yang dibayar.</div></div>
+    <button class="pri" type="button" id="scanBtn">SCAN SEKARANG</button>
+    <div class="gauge" aria-live="polite">
+      <div><span class="big" id="gnum">–</span> <span class="unit" id="gunit">Mbps</span></div>
+      <div class="stage" id="gstage">Scan sekitar 25 detik, memakai kuota ±20–100 MB tergantung kecepatan.</div>
+      <div class="pbar"><div id="gprog"></div></div>
+      <div class="mets"><div>Download<b id="mdl">–</b></div><div>Upload<b id="mul">–</b></div><div>Ping<b id="mping">–</b></div><div>Jitter<b id="mjit">–</b></div></div>
+      <button type="button" id="cancelBtn" hidden>Batalkan</button>
+    </div>
+  </section>
+
+  <section id="report" hidden></section>
+
+  <section class="card" aria-labelledby="h-rank">
+    <h2 id="h-rank">Peringkat per lokasi</h2>
+    <div class="two">
+      <div><label for="fplace">Lokasi</label><select id="fplace"></select></div>
+      <div><label for="fmode">Untuk</label><select id="fmode"><option value="g">Pemakaian umum</option><option value="s">Streaming & live</option></select></div>
+    </div>
+    <div class="verdict" id="verdict"></div>
+    <div id="rank"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-hist">
+    <h2 id="h-hist">Riwayat scan</h2>
+    <div style="overflow-x:auto"><table class="hist"><thead><tr><th>Waktu</th><th>Lokasi</th><th>Koneksi</th><th>↓</th><th>↑</th><th>Ping</th><th>Skor</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><button type="button" id="copy">Salin cadangan</button><button type="button" id="showimp">Pulihkan</button></div>
+    <div id="imp" hidden style="margin-top:10px"><textarea id="impt" aria-label="Data cadangan"></textarea><button type="button" id="doimp" style="margin-top:8px">Gabungkan data</button></div>
+    <p class="mut" id="tmsg"></p>
+  </section>
+</main>
+<footer><b>MZ TECHNOLOGY</b><div style="color:var(--sky);margin-top:4px">MZ Signal v<span id="ver">1.0</span> · Instagram @MZ.tech_</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='mzsignal-v1';
+const num=v=>typeof v==='number'&&isFinite(v)?v:null;
+
+/* ---------- demo bridge (browser preview only) ---------- */
+let DEMO=false;
+if(!window.MZ){
+ DEMO=true;$('demo').hidden=false;
+ const info=()=>({permLoc:true,permPhone:true,locOn:true,conn:'wifi',vpnAny:false,geo:{lat:-8.58,lon:116.1,acc:12},
+  wifi:{enabled:true,connected:true,ssid:'MZ_Toko_5G',rssi:-58,freq:5180,band:'5 GHz',channel:36,link:433,std:5},
+  sims:[{slot:1,carrier:'TELKOMSEL',net:'TELKOMSEL',mcc:'510',mnc:'10',data:true},{slot:2,carrier:'IM3',net:'INDOSAT',mcc:'510',mnc:'01',data:false}],
+  cell:{rat:'4G',rsrp:-97,rsrq:-11,sinr:8,pci:212,tac:5021,ci:12345678,earfcn:1850,band:3,level:3}});
+ window.MZ={info:()=>JSON.stringify(info()),askPerms(){},openLocation(){},openAppSettings(){},version:()=>'1.0',cancel(){},
+  scan(m){let p=0;const W=m==='wifi';const iv=setInterval(()=>{p+=4;const st=p<30?'1/3 Mengukur ping & kestabilan…':p<64?'2/3 Mengukur kecepatan download…':'3/3 Mengukur kecepatan upload…';
+   const o={stage:st,p};if(p<30)o.ping=W?24:41;else if(p<64)o.dl=W?38.2:17.4;else o.ul=W?9.6:4.3;window.onScanProgress(o);
+   if(p>=100){clearInterval(iv);const b=info();if(!W)b.conn='cellular';
+    window.onScanDone({mode:m,t:Date.now(),before:b,after:b,boundWifi:W,boundCell:!W,meta:W?{asOrganization:'PT Telekomunikasi Indonesia',asn:7713,colo:'SIN',city:'Mataram'}:{asOrganization:'Telekomunikasi Selular',asn:23693,colo:'SIN',city:'Mataram'},
+     ping:W?24:41,jit:W?4:13,loss:0,n:12,pingOk:11,dl:W?38.2:17.4,dlCv:.18,dlN:15,dlMB:W?40:19,ul:W?9.6:4.3,ulCv:.22,ulN:6,ulMB:W?11:5,sigAvg:W?-58:-97,sigMin:W?-61:-101,sigMax:W?-56:-94,sigN:24})}},120)}};
+}
+try{$('ver').textContent=MZ.version()}catch(e){}
+
+/* ---------- providers ---------- */
+const BR={tsel:['Telkomsel','Telkomsel'],byu:['by.U','Telkomsel'],im3:['IM3 (Indosat)','Indosat'],tri:['Tri','Indosat'],xl:['XL','XL'],axis:['Axis','XL'],sf:['Smartfren','Smartfren']};
+const NETRX={Telkomsel:/telkomsel|telekomunikasi selular/i,Indosat:/indosat|hutchison|ooredoo/i,XL:/xl|axiata|xlsmart|smartfren/i,Smartfren:/smartfren|smart telecom|xlsmart|xl axiata/i};
+const MNC={'10':'tsel','01':'im3','21':'im3','89':'tri','11':'xl','08':'axis','09':'sf','28':'sf'};
+function brandOf(s){
+ const nm=[s.carrier,s.display,s.simop].filter(Boolean).join(' ');
+ if(/by\.?\s?u\b/i.test(nm))return 'byu';
+ if(/telkomsel|simpati|kartu\s?as|halo|loop/i.test(nm))return 'tsel';
+ if(/im3|indosat|ooredoo|mentari/i.test(nm))return 'im3';
+ if(/\btri\b|three|^3$|hutch/i.test(nm.trim()))return 'tri';
+ if(/axis/i.test(nm))return 'axis';
+ if(/\bxl\b|xlsmart/i.test(nm))return 'xl';
+ if(/smartfren|\bfren\b/i.test(nm))return 'sf';
+ if(s.mcc==='510'&&MNC[s.mnc])return MNC[s.mnc];
+ return null;
+}
+const ISP=[[/telekomunikasi selular|telkomsel/i,'Telkomsel'],[/telekomunikasi indonesia|telkom indonesia|\btelkom\b|indihome/i,'IndiHome (Telkom)'],[/biznet/i,'Biznet'],[/link ?net|first media|fastnet/i,'First Media'],[/myrepublic|eka mas/i,'MyRepublic'],[/comnets|iconnet|\bpln\b/i,'Iconnet (PLN)'],[/cyberindo|\bcbn\b/i,'CBN'],[/mora|oxygen/i,'Oxygen (Moratel)'],[/mnc|kabelvision/i,'MNC Play'],[/spacex|starlink/i,'Starlink'],[/indosat|hutchison|ooredoo/i,'Indosat'],[/smartfren/i,'Smartfren'],[/xl|axiata/i,'XL']];
+function ispOf(m){const org=m&&(m.asOrganization||m.asnOrg||m.org)||'';for(const [r,n] of ISP)if(r.test(org))return {n,org};return org?{n:org,org}:null}
+
+/* ---------- storage ---------- */
+let data=[];try{data=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){data=[]}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
+let mode='sim';try{const l=JSON.parse(localStorage.getItem(KEY+'-last')||'{}');if(l.place)$('place').value=l.place;if(l.plan)$('plan').value=l.plan}catch(e){}
+
+/* ---------- levels ---------- */
+const LV=[['var(--ok)','Sangat bagus'],['var(--ok2)','Bagus'],['var(--mid)','Cukup'],['var(--low)','Kurang'],['var(--bad)','Buruk']];
+const pill=i=>i==null?'':`<span class="pill" style="background:${LV[i][0]}">${LV[i][1]}</span>`;
+const lvRsrp=v=>v==null?null:v>=-80?0:v>=-90?1:v>=-100?2:v>=-110?3:4;
+const lvRsrq=v=>v==null?null:v>=-10?0:v>=-13?1:v>=-15?2:v>=-18?3:4;
+const lvSinr=v=>v==null?null:v>=20?0:v>=13?1:v>=5?2:v>=0?3:4;
+const lvRssi=v=>v==null?null:v>=-55?0:v>=-67?1:v>=-75?2:v>=-82?3:4;
+const lvDl=d=>d>=20?0:d>=8?1:d>=3?2:d>=1?3:4;
+const lvUl=u=>u==null?null:u>=10?0:u>=5?1:u>=3?2:u>=1.5?3:4;
+const lvPing=p=>p==null?4:p<50?0:p<100?1:p<150?2:p<250?3:4;
+const lvJit=j=>j==null?2:j<10?0:j<25?1:j<50?2:j<100?3:4;
+const STD={4:'Wi-Fi 4 (n)',5:'Wi-Fi 5 (ac)',6:'Wi-Fi 6 (ax)',7:'Wi-Fi 7',8:'Wi-Fi 7 (be)',1:'Wi-Fi lama (a/b/g)'};
+
+/* ---------- live status ---------- */
+let INFO={};
+function readInfo(){try{INFO=JSON.parse(MZ.info())}catch(e){INFO={}}return INFO}
+function drawNow(){
+ const I=readInfo(),w=I.wifi||{},sims=I.sims||[],c=I.cell||{};
+ const T=[];
+ const wAct=I.conn==='wifi';
+ T.push(`<div class="tile ${wAct?'act':''}"><h3><span>Wi-Fi</span>${wAct?'<span class="pill" style="background:var(--navy)">Dipakai</span>':''}</h3>${w.connected?`<div class="v">${w.ssid?esc(w.ssid):'<span class="mut">Nama tidak terbaca</span>'}</div><div class="kv">${esc(w.band||'')}${w.channel?` · ch ${esc(w.channel)}`:''} · ${esc(w.rssi)} dBm ${pill(lvRssi(num(w.rssi)))}<br>Link ${esc(w.link)} Mbps${w.std&&STD[w.std]?' · '+STD[w.std]:''}</div>`:`<div class="v mut">${w.enabled?'Tidak tersambung':'Wi-Fi mati'}</div>`}</div>`);
+ if(!sims.length)T.push(`<div class="tile"><h3>SIM</h3><div class="v mut">Tidak ada SIM terbaca</div></div>`);
+ sims.forEach(s=>{const k=brandOf(s),d=s.data,act=d&&I.conn==='cellular';
+  const sig=d?(num(c.rsrp)!=null?`RSRP ${c.rsrp} dBm ${pill(lvRsrp(c.rsrp))}`:num(c.nrRsrp)!=null?`5G RSRP ${c.nrRsrp} dBm ${pill(lvRsrp(c.nrRsrp))}`:num(c.dbm)!=null?`${c.dbm} dBm`:''):'';
+  T.push(`<div class="tile ${act?'act':''}"><h3><span>SIM ${esc(s.slot)}${d?' · data':''}</span>${act?'<span class="pill" style="background:var(--navy)">Dipakai</span>':''}</h3><div class="v">${esc(k?BR[k][0]:(s.carrier||s.net||'Tidak dikenal'))}</div><div class="kv">${esc(s.carrier||'')}${s.mcc?` · ${esc(s.mcc)}-${esc(s.mnc)}`:''}${d&&c.rat?` · ${esc(c.rat)}`:''}${s.roaming?' · roaming':''}${sig?'<br>'+sig:''}${d&&num(c.sinr)!=null?` · SINR ${esc(c.sinr)} dB`:''}</div></div>`)});
+ $('now').innerHTML=T.join('');
+ // permissions
+ const need=[];if(!I.permLoc)need.push('Lokasi (untuk membaca nama Wi-Fi, sinyal dBm dan menara)');if(!I.permPhone)need.push('Telepon (untuk membaca nama provider SIM dan jenis jaringan)');
+ if(I.permLoc&&I.locOn===false)need.push('Nyalakan GPS/Lokasi di HP agar nama Wi-Fi terbaca');
+ $('perm').hidden=!need.length;$('permText').textContent=need.join('. ')+'.';
+ $('permBtn').textContent=(!I.permLoc||!I.permPhone)?'Izinkan':'Buka pengaturan Lokasi';
+ // place suggestion
+ if(I.geo&&!$('place').value){const near=nearest(I.geo);if(near){$('place').value=near.place;$('placeHint').textContent=`Terdeteksi dekat lokasi tersimpan "${near.place}" (±${near.d} m).`}}
+}
+$('permBtn').addEventListener('click',()=>{const I=INFO;if(!I.permLoc||!I.permPhone)MZ.askPerms();else MZ.openLocation()});
+window.onPerms=drawNow;window.onResumeApp=drawNow;
+function dist(a,b){const R=6371e3,r=Math.PI/180,x=(b.lon-a.lon)*r*Math.cos((a.lat+b.lat)/2*r),y=(b.lat-a.lat)*r;return Math.round(Math.sqrt(x*x+y*y)*R)}
+function nearest(g){let best=null;data.forEach(r=>{if(r.lat==null)return;const d=dist(g,{lat:r.lat,lon:r.lon});if(d<200&&(!best||d<best.d))best={place:r.place,d}});return best}
+
+/* ---------- mode ---------- */
+function setMode(m){mode=m;$('m-sim').setAttribute('aria-pressed',m==='sim');$('m-wifi').setAttribute('aria-pressed',m==='wifi');$('planF').hidden=m!=='wifi';
+ $('modeHint').textContent=m==='sim'?'Tes dipaksa lewat SIM data, meski Wi-Fi sedang menyala. Pastikan data seluler aktif.':'Tes dipaksa lewat Wi-Fi yang sedang tersambung.'}
+$('m-sim').addEventListener('click',()=>setMode('sim'));$('m-wifi').addEventListener('click',()=>setMode('wifi'));
+setMode(readInfo().conn==='wifi'?'wifi':'sim');
+
+/* ---------- scoring ---------- */
+const lg=(v,top)=>Math.min(1,Math.log2(1+Math.max(0,v))/Math.log2(1+top));
+function sigFrac(r){if(r.sig==null)return null;return r.mode==='wifi'?Math.max(0,Math.min(1,(r.sig+85)/35)):Math.max(0,Math.min(1,(r.sig+120)/40))}
+function score(r){
+ if(r.dl==null)return 0;
+ const hasU=r.ul!=null,sf=sigFrac(r);
+ const sp=lg(r.dl,50)*(hasU?40:55)+(hasU?lg(r.ul,20)*15:0);
+ const pw=hasU?20:25,pg=r.ping==null?0:r.ping<=40?pw:r.ping>=300?0:pw*(300-r.ping)/260;
+ const jt=r.jit==null?5:r.jit<=10?10:r.jit>=80?0:10*(80-r.jit)/70;
+ const sg=(sf==null?lg(r.dl,50):sf)*10;
+ return Math.round(Math.max(0,Math.min(100,sp+pg+jt+sg-(r.loss||0)*3)));
+}
+function sscore(r){
+ if(r.ul==null)return null;
+ const u=lg(r.ul,8)*50,j=r.jit==null?0:r.jit<=10?20:r.jit>=80?0:20*(80-r.jit)/70,p=r.ping==null?0:r.ping<=60?15:r.ping>=300?0:15*(300-r.ping)/240,d=lg(r.dl,20)*15;
+ return Math.round(Math.max(0,Math.min(100,u+j+p+d-(r.loss||0)*4)));
+}
+
+/* ---------- scan ---------- */
+const prog=p=>{$('gprog').style.width=p+'%'};
+let running=false;
+$('scanBtn').addEventListener('click',()=>{
+ if(running)return;
+ const I=readInfo();
+ if(mode==='wifi'&&!(I.wifi&&I.wifi.connected)){$('gstage').textContent='Wi-Fi belum tersambung. Sambungkan Wi-Fi dulu, atau pilih Data seluler.';return}
+ if(mode==='sim'&&!(I.sims||[]).length&&!DEMO){$('gstage').textContent='Tidak ada SIM terbaca. Pasang SIM atau izinkan akses Telepon.';return}
+ running=true;$('scanBtn').disabled=true;$('scanBtn').textContent='SEDANG SCAN…';$('cancelBtn').hidden=false;$('report').hidden=true;
+ ['mdl','mul','mping','mjit'].forEach(i=>$(i).textContent='–');prog(1);$('gnum').textContent='–';
+ try{localStorage.setItem(KEY+'-last',JSON.stringify({place:$('place').value.trim(),plan:$('plan').value}))}catch(e){}
+ MZ.scan(mode);
+});
+$('cancelBtn').addEventListener('click',()=>{MZ.cancel();$('gstage').textContent='Membatalkan…'});
+function endRun(){running=false;$('scanBtn').disabled=false;$('scanBtn').textContent='SCAN ULANG';$('cancelBtn').hidden=true}
+window.onScanProgress=o=>{
+ if(o.stage)$('gstage').textContent=o.stage;if(o.p!=null)prog(o.p);
+ const f=v=>v<10?v.toFixed(1):Math.round(v);
+ if(o.ping!=null&&o.ping>0){$('gnum').textContent=Math.round(o.ping);$('gunit').textContent='ms';$('mping').textContent=Math.round(o.ping)}
+ if(o.dl!=null){$('gnum').textContent=f(o.dl);$('gunit').textContent='Mbps ↓';$('mdl').textContent=f(o.dl)}
+ if(o.ul!=null){$('gnum').textContent=f(o.ul);$('gunit').textContent='Mbps ↑';$('mul').textContent=f(o.ul)}
+};
+window.onScanError=m=>{endRun();prog(0);$('gstage').textContent=m||'Scan gagal.'};
+window.onScanDone=res=>{
+ endRun();prog(100);
+ if(res.cancelled){$('gstage').textContent='Scan dibatalkan. Hasil tidak disimpan.';return}
+ const r=build(res);
+ data.push(r);save();render();
+ $('gnum').textContent=r.dl;$('gunit').textContent='Mbps ↓';$('mdl').textContent=r.dl;$('mul').textContent=r.ul??'–';$('mping').textContent=r.ping??'–';$('mjit').textContent=r.jit??'–';
+ $('gstage').textContent=`Selesai · kuota terpakai ±${Math.round((res.dlTotMB||res.dlMB||0)+(res.ulMB||0))} MB`;
+ report(r);
+};
+
+function build(res){
+ const B=res.before||{},A=res.after||{},W=res.mode==='wifi';
+ const sim=(B.sims||[]).find(s=>s.data)||(B.sims||[])[0]||{};
+ const isp=ispOf(res.meta);
+ const key=W?'w:'+((B.wifi&&B.wifi.ssid)||'?'):(brandOf(sim)||'sim:'+(sim.carrier||'?'));
+ const wname=W?((B.wifi&&B.wifi.ssid)||'Wi-Fi tanpa nama'):'';
+ const name=W?`Wi-Fi ${wname}`:(brandOf(sim)?BR[brandOf(sim)][0]:(sim.carrier||'SIM'));
+ const r={id:'r'+Date.now(),t:res.t||Date.now(),place:$('place').value.trim()||'Lokasi tanpa nama',mode:res.mode,key,name,
+  dl:num(res.dl),ul:num(res.ul),ping:num(res.ping),jit:num(res.jit),loss:res.loss||0,n:res.n,sig:num(res.sigAvg),
+  isp:isp?isp.n:null,org:isp?isp.org:null,asn:res.meta&&res.meta.asn||null,colo:res.meta&&(res.meta.colo||null),city:res.meta&&(res.meta.city||null),
+  plan:W&&$('plan').value?+$('plan').value:null,
+  w:W?{ssid:wname,band:B.wifi.band,ch:B.wifi.channel,rssi:B.wifi.rssi,link:B.wifi.link,std:B.wifi.std}:null,
+  s:W?null:{slot:sim.slot,carrier:sim.carrier,mcc:sim.mcc,mnc:sim.mnc,roaming:sim.roaming,cell:B.cell||{}},
+  sigMin:num(res.sigMin),sigMax:num(res.sigMax)};
+ if(B.geo){r.lat=B.geo.lat;r.lon=B.geo.lon}
+ r.val=validate(r,res,B,A);
+ return r;
+}
+
+/* ---------- validation ---------- */
+function validate(r,res,B,A){
+ const C=[],W=r.mode==='wifi',pct=x=>Math.round(x*100)+'%';
+ const bound=W?res.boundWifi:res.boundCell;
+ C.push(bound?[0,`Tes dikunci ke ${W?'Wi-Fi':'data seluler'}, jadi jaringan lain tidak ikut terukur.`]:[2,`Tidak bisa memastikan tes berjalan lewat ${W?'Wi-Fi':'data seluler'}.`]);
+ if(B.vpnAny)C.push([1,'VPN sedang aktif: kecepatan dan provider yang terbaca bisa milik server VPN. Matikan VPN untuk hasil asli.']);
+ if(W){
+  C.push(r.w&&r.w.ssid&&r.w.ssid!=='Wi-Fi tanpa nama'?[0,`Nama Wi-Fi "${r.w.ssid}" dibaca langsung dari HP.`]:[1,'Nama Wi-Fi tidak terbaca. Izinkan Lokasi dan nyalakan GPS.']);
+  const sa=A.wifi&&A.wifi.ssid;if(sa&&r.w&&sa!==r.w.ssid)C.push([2,`HP pindah Wi-Fi saat scan (${r.w.ssid} → ${sa}). Hasil tidak valid.`]);
+  C.push(r.isp?[0,`Provider internet terdeteksi dari alamat IP: ${r.org}.`]:[1,'Provider internet Wi-Fi tidak bisa dikenali.']);
+ }else{
+  const net=r.key in BR?BR[r.key][1]:null;
+  if(r.org&&net){C.push(NETRX[net].test(r.org)?[0,`Alamat IP milik ${r.org}, cocok dengan SIM ${r.name}.`]:[1,`Alamat IP milik ${r.org}, tidak cocok dengan SIM ${r.name}. Biasanya karena VPN, roaming atau DNS/proxy khusus.`])}
+  else C.push([1,r.org?`Provider internet: ${r.org}.`:'Provider internet tidak bisa dicek dari alamat IP.']);
+  C.push(r.s&&r.s.carrier?[0,`Nama SIM "${r.s.carrier}" dibaca langsung dari HP (slot ${r.s.slot}).`]:[1,'Nama SIM tidak terbaca. Izinkan akses Telepon.']);
+  const pa=A.cell&&A.cell.pci,pb=B.cell&&B.cell.pci;if(pa!=null&&pb!=null&&pa!==pb)C.push([1,`HP berpindah menara saat scan (PCI ${pb} → ${pa}). Hasil mewakili dua menara.`]);
+ }
+ C.push(res.pingOk>=res.n-2?[0,`${res.pingOk} dari ${res.n-1} uji ping berhasil (1 uji pemanasan dibuang).`]:res.pingOk>=res.n/2?[1,`Hanya ${res.pingOk} dari ${res.n-1} uji ping berhasil; koneksi sempat terputus.`]:[2,`Sebagian besar uji ping gagal (${res.pingOk} dari ${res.n-1}).`]);
+ if(res.dlN>=4&&num(res.dlCv)!=null&&res.dlCv>=0)C.push(res.dlCv<0.35?[0,`Download stabil selama diukur (variasi ${pct(res.dlCv)}, ${res.dlN} sampel, ${res.dlMB} MB).`]:res.dlCv<0.6?[1,`Download naik-turun (variasi ${pct(res.dlCv)}). Rata-ratanya benar, tetapi kecepatan Anda memang tidak tetap.`]:[2,`Download sangat naik-turun (variasi ${pct(res.dlCv)}). Scan ulang untuk memastikan.`]);
+ else C.push(res.dlMB>=8?[0,`Koneksi sangat cepat: batas uji tercapai lebih awal, ${res.dlMB} MB terukur sudah cukup.`]:[1,'Sampel download sedikit karena koneksi lambat.']);
+ C.push(r.ul==null?[1,'Upload tidak terukur.']:res.ulN>=2&&(res.ulCv??1)<0.45?[0,`Upload diukur ${res.ulN+3}× lewat 3 jalur, hasil konsisten.`]:[1,'Upload hanya terukur sedikit atau hasilnya berbeda-beda; anggap sebagai perkiraan.']);
+ if(res.sigN>0){C.push([0,`Sinyal dibaca dari sensor HP ${res.sigN}× selama scan (rata-rata ${res.sigAvg} dBm).`]);
+  if(res.sigMax-res.sigMin>10)C.push([1,`Sinyal berubah ${res.sigMax-res.sigMin} dB selama scan; HP mungkin bergerak atau terhalang. Diamkan HP saat scan.`])}
+ else C.push([1,W?'Kekuatan sinyal Wi-Fi tidak terbaca.':'Kekuatan sinyal SIM tidak terbaca. Izinkan akses Lokasi.']);
+ if(r.plan&&r.dl>r.plan*1.4)C.push([1,`Download ${r.dl} Mbps jauh di atas paket ${r.plan} Mbps yang diisi; periksa angka paketnya.`]);
+ const prev=data.filter(x=>x.place===r.place&&x.key===r.key&&r.t-x.t<3*3600e3).sort((a,b)=>b.t-a.t)[0];
+ if(prev&&prev.dl){const d=Math.abs(r.dl-prev.dl)/Math.max(r.dl,prev.dl,0.1);C.push(d<0.35?[0,`Cocok dengan scan sebelumnya di tempat ini (${prev.dl} Mbps).`]:[1,`Berbeda ${pct(d)} dari scan sebelumnya (${prev.dl} Mbps). Kondisi jaringan sedang berubah; scan sekali lagi.`])}
+ else C.push([1,'Belum ada scan pembanding. Scan sekali lagi di titik yang sama untuk konfirmasi.']);
+ const bad=C.filter(c=>c[0]===2).length,wn=C.filter(c=>c[0]===1).length;
+ return {lvl:bad?2:wn>=4?2:wn>=2?1:0,C};
+}
+
+/* ---------- report ---------- */
+function report(r){
+ const W=r.mode==='wifi',sc=score(r),dl=r.dl,ul=r.ul,p=r.ping,j=r.jit,pp=p??9999,cl=r.s?r.s.cell:{};
+ const g=sc>=80?['A','var(--ok)']:sc>=65?['B','var(--ok2)']:sc>=45?['C','var(--mid)']:sc>=25?['D','var(--low)']:['E','var(--bad)'];
+ const lab=W?r.name+(r.isp?` (${r.isp})`:''):'SIM '+r.name;
+ const sum=sc>=80?`${lab} di lokasi ini sangat bagus. ${W?'Layak jadi koneksi utama.':'Cocok dijadikan kartu utama.'}`:sc>=65?`${lab} di lokasi ini bagus untuk hampir semua kebutuhan.`:sc>=45?`${lab} di lokasi ini cukup. Chat dan media sosial aman, kegiatan berat bisa tersendat.`:sc>=25?`${lab} di lokasi ini kurang bagus.`:`${lab} di lokasi ini buruk.`;
+ const tDl=dl>=20?'Sangat cepat: streaming 1080p/4K, download besar dan banyak perangkat sekaligus lancar.':dl>=8?'Cepat: YouTube 1080p dan video call lancar.':dl>=3?'Sedang: YouTube 720p dan video call masih jalan, download besar terasa lama.':dl>=1?'Lambat: cukup untuk WhatsApp, browsing ringan, YouTube 360p.':'Sangat lambat: hanya pas untuk chat teks.';
+ const tUl=ul==null?'Upload tidak terukur.':ul>=10?'Sangat cepat: live 1080p dan upload file besar lancar.':ul>=5?'Cepat: live 1080p umumnya lancar.':ul>=3?'Sedang: live 720p aman, 1080p bisa turun kualitas.':ul>=1.5?'Lambat: video call masih bisa, live hanya 480p.':'Sangat lambat: kirim video lama, live tidak disarankan.';
+ const tP=p==null?'Server tidak merespons.':p<50?'Sangat responsif: game online dan video call terasa instan.':p<100?'Baik: respons cepat untuk hampir semua kebutuhan.':p<150?'Agak lambat: game kompetitif bisa lag.':p<250?'Lambat: ada jeda terasa saat membuka aplikasi.':'Sangat lambat: setiap klik terasa menunggu.';
+ const tJ=j==null?'Tidak terukur.':j<10?'Sangat stabil.':j<25?'Stabil.':j<50?'Kurang stabil: video call bisa patah-patah.':'Tidak stabil: suara/video sering putus, game lag.';
+ let sigRow='';
+ if(W){const lv=lvRssi(r.w.rssi);sigRow=`<div class="mrow"><div class="k">Sinyal Wi-Fi<b>${esc(r.sig??r.w.rssi)} dBm</b></div><div>${pill(lvRssi(r.sig??r.w.rssi))}<div>${(r.sig??r.w.rssi)>=-55?'Sangat kuat; dekat router.':(r.sig??r.w.rssi)>=-67?'Kuat; cukup untuk semua kebutuhan.':(r.sig??r.w.rssi)>=-75?'Sedang; kecepatan mulai turun.':(r.sig??r.w.rssi)>=-82?'Lemah; jauh dari router atau terhalang tembok.':'Sangat lemah; mudah putus.'} ${esc(r.w.band||'')}${r.w.ch?` channel ${esc(r.w.ch)}`:''}, link ${esc(r.w.link)} Mbps.</div></div></div>`}
+ else{const v=r.sig;sigRow=`<div class="mrow"><div class="k">Sinyal SIM<b>${v!=null?esc(v)+' dBm':'–'}</b></div><div>${pill(lvRsrp(v))}<div>${v==null?'Tidak terbaca.':v>=-80?'Sangat kuat; dekat menara.':v>=-90?'Kuat.':v>=-100?'Sedang; di dalam ruangan bisa melemah.':v>=-110?'Lemah; mudah putus di dalam rumah.':'Sangat lemah; jauh dari menara atau terhalang.'} ${cl.rat?'Jaringan '+esc(cl.rat)+'.':''}${num(cl.sinr)!=null?` Kualitas (SINR) ${esc(cl.sinr)} dB ${pill(lvSinr(cl.sinr))}`:''}</div></div></div>`}
+ const U=[['WhatsApp & chat',dl>=0.3&&pp<400?0:dl>=0.1?1:2],['Browsing & sosmed',dl>=2&&pp<200?0:dl>=0.7?1:2],['YouTube 720p',dl>=4?0:dl>=2.5?1:2],['YouTube 1080p / Netflix HD',dl>=8?0:dl>=5?1:2],
+  ['Video call',dl>=3&&pp<150&&(j??99)<30&&(ul??0)>=1.5?0:dl>=1.5&&pp<250?1:2],['Live 720p (IG/TikTok/FB)',ul==null?2:ul>=3&&(j??99)<30&&pp<200?0:ul>=1.8?1:2],['Live 1080p / YouTube Live',ul==null?2:ul>=6&&(j??99)<25&&pp<150?0:ul>=4?1:2],
+  ['Game online',pp<80&&(j??99)<20&&dl>=1?0:pp<150&&(j??99)<40?1:2],['Kirim video & upload',ul==null?2:ul>=5?0:ul>=1.5?1:2],[W?'Banyak perangkat':'Hotspot',dl>=10?0:dl>=4?1:2]];
+ const UL=[['var(--ok)','Lancar'],['var(--mid)','Kadang tersendat'],['var(--bad)','Tidak disarankan']];
+ let STR='';const ss=sscore(r);
+ if(ss!=null){const q=ul>=6&&(j??99)<25&&pp<150?['Layak live 1080p','var(--ok)']:ul>=3&&(j??99)<35&&pp<200?['Layak live 720p','var(--ok2)']:ul>=1.5?['Hanya live 480p, rawan tersendat','var(--mid)']:['Tidak disarankan untuk live','var(--bad)'];
+  const why=[ul<3?`upload ${ul} Mbps di bawah ±3 Mbps yang dibutuhkan live 720p`:ul<6?`upload ${ul} Mbps cukup untuk 720p; 1080p butuh sekitar 6 Mbps`:`upload ${ul} Mbps sudah di atas kebutuhan live 1080p`];
+  if(j!=null&&j>=25)why.push(`jitter ${j} ms membuat siaran mudah patah-patah`);if(pp>=150&&pp<9999)why.push(`ping ${p} ms membuat balasan komentar terasa telat`);if(r.loss)why.push('ada paket hilang');
+  STR=`<div class="str"><div class="mut">Untuk streaming & live · skor ${ss}/100</div><div style="font-weight:900;font-size:21px;color:${q[1]}">${q[0]}</div><div>Karena ${esc(why.join('; '))}.</div></div>`}
+ // diagnosis
+ const T=[];
+ if(W){
+  const pc=r.plan?dl/r.plan:null,rs=r.sig??r.w.rssi;
+  if(pc!=null&&pc>1.4)T.push(`Terukur ${dl} Mbps, jauh di atas paket ${r.plan} Mbps. Kemungkinan angka paketnya keliru.`);
+  else if(pc!=null&&pc>=0.8)T.push(`Kecepatan ${Math.round(pc*100)}% dari paket ${r.plan} Mbps: Wi-Fi dan ISP bekerja normal. Kalau masih terasa lambat, batasnya ada di besar paket.`);
+  else if(pc!=null&&pc<0.5&&rs>=-67)T.push(`Hanya ${Math.round(pc*100)}% dari paket ${r.plan} Mbps padahal sinyal Wi-Fi kuat (${rs} dBm). Masalahnya kemungkinan di router atau jaringan ISP. Cabut listrik router 30 detik, pastikan tidak ada perangkat lain sedang download/streaming, lalu scan ulang. Kalau tetap rendah, laporkan ke ISP dengan hasil ini.`);
+  else if(pc!=null&&pc<0.5)T.push(`Hanya ${Math.round(pc*100)}% dari paket ${r.plan} Mbps dan sinyal Wi-Fi lemah (${rs} dBm). Penyebab utamanya jarak/tembok. Scan dekat router untuk membuktikan; kalau di sana normal, pindahkan router ke tengah rumah atau pasang extender/mesh.`);
+  else if(pc==null)T.push('Isi kecepatan paket Wi-Fi agar aplikasi bisa memastikan kecepatan sesuai yang dibayar.');
+  if(r.w.band==='2.4 GHz'&&rs>=-67)T.push('Anda di 2.4 GHz dengan sinyal kuat. Kalau router punya jaringan 5 GHz (namanya sering berakhiran 5G), pindah ke sana; biasanya jauh lebih cepat.');
+  if(r.w.band==='5 GHz'&&rs<-75)T.push('5 GHz cepat tetapi jangkauannya pendek. Di posisi ini coba sambung ke 2.4 GHz lalu bandingkan.');
+  if(r.w.link&&r.w.link<=72&&rs>=-67)T.push(`Kecepatan link HP ke router hanya ${r.w.link} Mbps walau sinyal kuat. Router atau HP kemungkinan memakai standar lama (Wi-Fi 4 / 2.4 GHz).`);
+  if(j!=null&&j>=25)T.push('Koneksi naik-turun: biasanya karena banyak perangkat memakai Wi-Fi bersamaan atau gangguan Wi-Fi tetangga di 2.4 GHz. Coba 5 GHz atau ganti channel di router.');
+  if(r.isp==='Starlink')T.push('Starlink: ping 25–60 ms dan sedikit naik-turun itu wajar. Kalau sering putus, cek menu Obstructions di aplikasi Starlink.');
+  if(/Telkomsel|Indosat|XL|Smartfren/.test(r.isp||''))T.push(`Internet Wi-Fi ini ternyata berasal dari jaringan seluler ${r.isp} (modem/MiFi/hotspot). Kecepatannya mengikuti sinyal SIM di modem tersebut.`);
+  if(ul!=null&&dl>0&&ul<dl/4)T.push('Upload jauh lebih kecil dari download. Ini wajar pada banyak paket rumahan; untuk live, yang menentukan angka upload.');
+ }else{
+  const v=r.sig,sinr=num(cl.sinr),rsrq=num(cl.rsrq);
+  if(v!=null&&v>=-95&&dl<5)T.push(`Sinyal kuat (${v} dBm) tetapi kecepatan rendah: menara kemungkinan sedang padat. Coba scan di jam sepi; kalau tetap lambat, masalahnya kapasitas jaringan ${r.name} di area ini.`);
+  if(v!=null&&v<-105)T.push('Sinyal lemah: coba dekat jendela, lantai atas, atau luar ruangan. Untuk rumah/toko, modem 4G dengan antena eksternal sangat membantu.');
+  if(sinr!=null&&sinr<5&&v!=null&&v>=-100)T.push(`Sinyal cukup kuat tetapi kualitasnya rendah (SINR ${sinr} dB): ada gangguan dari menara lain atau menara padat. Bergeser beberapa meter sering membantu.`);
+  if(rsrq!=null&&rsrq<-15)T.push(`RSRQ ${rsrq} dB menandakan menara sangat sibuk atau banyak interferensi.`);
+  if(cl.rat==='3G'||cl.rat==='2G')T.push(`HP sedang di ${cl.rat}. Atur jenis jaringan ke 4G/5G di Pengaturan → Jaringan seluler.`);
+  if(j!=null&&j>=25)T.push('Koneksi naik-turun; biasanya karena berada di batas dua menara atau menara padat.');
+  if(r.s&&r.s.roaming)T.push('SIM sedang roaming; hasil bisa berbeda dari jaringan asli provider.');
+  if(sc<65){const k=r.key in BR?BR[r.key][1]:'';const o=['Telkomsel','Indosat','XL','Smartfren'].filter(x=>x!==k);T.push(`Kalau mau ganti, coba jaringan lain (${o.join(', ')}). Merek di jaringan yang sama (mis. by.U = Telkomsel, Tri = Indosat, Axis = XL) biasanya memakai menara yang sama.`)}
+ }
+ if(r.loss)T.push(`${r.loss} dari ${r.n} uji ping gagal: ada paket hilang, tanda koneksi tidak stabil.`);
+ if(sc>=80)T.push('Hasil sangat baik. Scan ulang di jam ramai (malam) untuk memastikan tetap stabil.');
+ if(!T.length)T.push(`Tidak ada masalah yang terdeteksi. ${W?'Wi-Fi':'SIM'} ini layak dipakai di ${r.place}; scan ulang di jam ramai (malam) untuk memastikan tetap stabil.`);
+ // compare
+ const same=data.filter(x=>x.place===r.place);const agg={};same.forEach(x=>{(agg[x.key]=agg[x.key]||{n:x.name,s:[]}).s.push(score(x))});
+ const rk=Object.entries(agg).map(([k,a])=>[k,a.n,a.s.reduce((s,v)=>s+v,0)/a.s.length]).sort((a,b)=>b[2]-a[2]);const pos=rk.findIndex(x=>x[0]===r.key)+1;
+ const cmp=rk.length>1?`Di ${r.place}, ${r.name} peringkat ${pos} dari ${rk.length} koneksi yang pernah di-scan${pos>1?`; terbaik ${rk[0][1]}`:''}.`:`Scan pertama di ${r.place}. Scan SIM atau Wi-Fi lain di sini untuk membandingkan.`;
+ // validity
+ const V=[['Tinggi','var(--ok)','Semua pemeriksaan lolos. Angka di bawah bisa langsung dijadikan patokan.'],['Sedang','var(--mid)','Angka benar untuk saat scan, dengan catatan kecil di bawah.'],['Rendah','var(--bad)','Jangan jadikan patokan dulu. Perbaiki catatan merah/kuning lalu scan ulang.']][r.val.lvl];
+ // tech table
+ const TR=[];const add=(k,v)=>{if(v!=null&&v!=='')TR.push(`<tr><td>${k}</td><td>${esc(v)}</td></tr>`)};
+ if(W){add('Nama Wi-Fi (SSID)',r.w.ssid);add('Band / channel',`${r.w.band||'–'}${r.w.ch?' / ch '+r.w.ch:''}`);add('Sinyal (RSSI)',r.w.rssi!=null?r.w.rssi+' dBm':null);add('Kecepatan link',r.w.link?r.w.link+' Mbps':null);add('Standar',STD[r.w.std]);}
+ else{add('Provider SIM',`${r.s.carrier||'–'} (slot ${r.s.slot})`);add('MCC-MNC',r.s.mcc?`${r.s.mcc}-${r.s.mnc}`:null);add('Jaringan',cl.rat);add('RSRP',num(cl.rsrp)!=null?cl.rsrp+' dBm':null);add('RSRQ',num(cl.rsrq)!=null?cl.rsrq+' dB':null);add('SINR',num(cl.sinr)!=null?cl.sinr+' dB':null);add('5G RSRP',num(cl.nrRsrp)!=null?cl.nrRsrp+' dBm':null);add('Band LTE',cl.band?'B'+cl.band:null);add('EARFCN',cl.earfcn);add('PCI / TAC',cl.pci!=null?`${cl.pci} / ${cl.tac??'–'}`:null);add('Cell ID',cl.ci);}
+ add('Sinyal selama scan',r.sigMin!=null?`${r.sigMin} s/d ${r.sigMax} dBm`:null);
+ add('Provider internet (IP)',r.org?`${r.org}${r.asn?' · AS'+r.asn:''}`:null);add('Server uji',r.colo?`Cloudflare ${r.colo}${r.city?' · '+r.city:''}`:null);
+ add('Koordinat',r.lat!=null?`${r.lat.toFixed(5)}, ${r.lon.toFixed(5)}`:null);add('Waktu',new Date(r.t).toLocaleString('id-ID'));
+ $('report').innerHTML=`<div class="card rep">
+  <div class="rephead"><div class="grade" style="background:${g[1]}">${g[0]}</div><div><div class="mut">${esc(r.place)} · skor ${sc}/100</div><h2>${esc(sum)}</h2></div></div>
+  <p style="margin:10px 0 0">${esc(cmp)}</p>
+  <div class="val" style="border-color:${V[1]}"><h3 style="color:${V[1]}">Keandalan hasil: ${V[0]}</h3><div style="font-size:14px">${V[2]}</div><ul class="checks">${r.val.C.map(c=>`<li><span class="dot" style="background:${['var(--ok)','var(--mid)','var(--bad)'][c[0]]}"></span><span>${esc(c[1])}</span></li>`).join('')}</ul></div>
+  <div class="mrow"><div class="k">Download<b>${esc(dl)} Mbps</b></div><div>${pill(lvDl(dl))}<div>${tDl}</div></div></div>
+  <div class="mrow"><div class="k">Upload<b>${ul==null?'–':esc(ul)+' Mbps'}</b></div><div>${pill(lvUl(ul))}<div>${tUl}</div></div></div>
+  <div class="mrow"><div class="k">Ping<b>${p==null?'–':esc(p)+' ms'}</b></div><div>${pill(lvPing(p))}<div>${tP} Ping = waktu bolak-balik ke server, makin kecil makin baik.</div></div></div>
+  <div class="mrow"><div class="k">Jitter<b>${j==null?'–':esc(j)+' ms'}</b></div><div>${pill(lvJit(j))}<div>${tJ} Jitter = seberapa naik-turun ping.</div></div></div>
+  ${sigRow}
+  ${STR}
+  <h3 class="sec">Cocok untuk apa?</h3>
+  <div class="use">${U.map(u=>`<div><span class="dot" style="background:${UL[u[1]][0]};width:13px;height:13px"></span><span>${u[0]}<small>${UL[u[1]][1]}</small></span></div>`).join('')}</div>
+  <h3 class="sec">Penjelasan & saran</h3>
+  <ul class="tips">${T.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  <details><summary>Detail teknis</summary><table class="tech">${TR.join('')}</table></details>
+  <details><summary>Cara aplikasi mengukur</summary><ul class="tips mut">
+   <li>Nama Wi-Fi, provider SIM, dBm, RSRP/RSRQ/SINR dan menara dibaca langsung dari sistem Android.</li>
+   <li>Tes dikunci ke jaringan yang dipilih: mode SIM tetap lewat data seluler walau Wi-Fi menyala, dan sebaliknya.</li>
+   <li>Provider internet dikenali dari pemilik alamat IP, lalu dicocokkan dengan SIM yang dipakai.</li>
+   <li>Ping: 12 permintaan, yang pertama dibuang, diambil nilai tengah. Jitter: rata-rata selisih ping berurutan.</li>
+   <li>Download: 4 jalur paralel ±9 detik, 1,5 detik awal dibuang. Upload: 3 jalur paralel ±9 detik, dikoreksi waktu tempuh. Server: Cloudflare terdekat.</li>
+   <li>Sinyal dibaca tiap detik selama scan, lalu dirata-rata.</li></ul></details>
+ </div>`;
+ $('report').hidden=false;$('report').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ---------- ranking & history ---------- */
+function render(){
+ const ps=[...new Set(data.map(r=>r.place))];
+ $('places').innerHTML=ps.map(p=>`<option value="${esc(p)}">`).join('');
+ const cur=$('fplace').value;$('fplace').innerHTML=ps.map(p=>`<option>${esc(p)}</option>`).join('')+'<option value="*">Semua lokasi</option>';
+ $('fplace').value=ps.includes(cur)||cur==='*'?cur:(ps[ps.length-1]||'*');
+ const fp=$('fplace').value,sm=$('fmode').value==='s',SC=r=>sm?sscore(r):score(r);
+ const agg={};data.filter(r=>(fp==='*'||r.place===fp)&&SC(r)!=null).forEach(r=>{const a=agg[r.key]||(agg[r.key]={n:r.name,w:r.mode==='wifi',s:0,c:0,dl:0,ul:0,un:0});a.s+=SC(r);a.c++;a.dl+=r.dl||0;if(r.ul!=null){a.ul+=r.ul;a.un++}});
+ const L=Object.values(agg).map(a=>({...a,sc:Math.round(a.s/a.c)})).sort((a,b)=>b.sc-a.sc);
+ if(!L.length){$('verdict').innerHTML=`<span>Belum ada data</span><b>Jalankan scan pertama</b>`;$('rank').innerHTML='';}
+ else{$('verdict').innerHTML=`<span>${sm?'Terbaik untuk streaming':'Terbaik'} di ${esc(fp==='*'?'semua lokasi':fp)}</span><b>${esc(L[0].n)}</b><span>Skor ${L[0].sc}/100${L[1]?` · berikutnya ${esc(L[1].n)} (${L[1].sc})`:''}</span>`;
+  $('rank').innerHTML=L.map(x=>`<div class="rk"><span class="nm">${esc(x.n)}</span><div class="tr"><div class="fl" style="width:${Math.max(3,x.sc)}%;${x.w?'background:var(--sky)':''}"></div></div><span class="sc">${x.sc}</span><span class="sub">${x.c} scan · ↓ ${(x.dl/x.c).toFixed(1)}${x.un?` · ↑ ${(x.ul/x.un).toFixed(1)}`:''} Mbps</span></div>`).join('')}
+ $('tb').innerHTML=[...data].sort((a,b)=>b.t-a.t).map(r=>`<tr><td>${new Date(r.t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(r.place)}</td><td>${esc(r.name)}</td><td>${esc(r.dl)}</td><td>${r.ul!=null?esc(r.ul):'–'}</td><td>${r.ping!=null?esc(r.ping):'–'}</td><td><b>${score(r)}</b></td><td><button type="button" data-del="${esc(r.id)}" aria-label="Hapus">Hapus</button></td></tr>`).join('')||'<tr><td colspan="8" class="mut">Belum ada scan.</td></tr>';
+}
+$('fplace').addEventListener('change',render);$('fmode').addEventListener('change',render);
+$('tb').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;data=data.filter(r=>r.id!==b.dataset.del);save();render()});
+$('copy').addEventListener('click',async()=>{const t=JSON.stringify(data);try{await navigator.clipboard.writeText(t);$('tmsg').textContent='Cadangan tersalin. Simpan di catatan atau WhatsApp.'}catch(e){$('imp').hidden=false;$('impt').value=t;$('tmsg').textContent='Salin manual teks di kotak.'}});
+$('showimp').addEventListener('click',()=>{$('imp').hidden=!$('imp').hidden});
+$('doimp').addEventListener('click',()=>{try{const a=JSON.parse($('impt').value);if(!Array.isArray(a))throw 0;const ids=new Set(data.map(r=>r.id));let n=0;a.forEach(r=>{if(r&&typeof r.id==='string'&&typeof r.place==='string'&&typeof r.key==='string'&&!ids.has(r.id)&&typeof r.dl==='number'){data.push(r);n++}});save();render();$('tmsg').textContent=n+' scan dipulihkan.'}catch(e){$('tmsg').textContent='Format data tidak dikenali.'}});
+
+drawNow();render();
+setInterval(()=>{if(!running)drawNow()},4000);
+}
+</script>
+</body>
+</html>

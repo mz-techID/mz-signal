@@ -1,7 +1,10 @@
 name: Build MZ Signal APK
 on:
   push:
+    branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,3 +26,17 @@ jobs:
         with:
           name: MZ-Signal-APK
           path: MZ-Signal.apk
+      - name: Save APK to apk branch
+        run: |
+          mkdir out && cp MZ-Signal.apk out/ && cd out
+          git init -q -b apk
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com add MZ-Signal.apk
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "MZ Signal APK build ${{ github.run_number }}"
+          git push -qf https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }} apk
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: MZ Signal v1.0 (build ${{ github.run_number }})
+          body: "MZ Signal by MZ TECHNOLOGY. Download MZ-Signal.apk di bawah lalu install di HP Android."
+          files: MZ-Signal.apk
